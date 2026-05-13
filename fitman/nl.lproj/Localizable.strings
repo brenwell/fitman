@@ -1,0 +1,53 @@
+/* Settings - Voice section */
+"Only Enhanced and Premium voices are shown. Tap below to download more in any language." = "Alleen verbeterde en premium stemmen worden getoond. Tik hieronder om meer talen te downloaden.";
+"Download more voices" = "Meer stemmen downloaden";
+"Opens: Settings → Accessibility → Spoken Content → Voices" = "Opent: Instellingen → Toegankelijkheid → Gesproken inhoud → Stemmen";
+"Voice" = "Stem";
+"Rate" = "Snelheid";
+"seconds" = "seconden";
+"Default gap between exercises" = "Standaardpauze tussen oefeningen";
+"s" = "s";
+"Countdown interval" = "Afteltijdstip";
+"Reset routines to defaults" = "Routines terugzetten naar standaard";
+"Speech" = "Spraak";
+"Workout" = "Training";
+"Data" = "Gegevens";
+"Settings" = "Instellingen";
+"Reset all routines to defaults?" = "Alle routines terugzetten?";
+"Reset" = "Terugzetten";
+"Cancel" = "Annuleren";
+"This will delete all your routines and restore the built-in ones." = "Al je routines worden verwijderd en de standaardroutines worden hersteld.";
+
+/* Voice quality labels */
+"Premium" = "Premium";
+"Enhanced" = "Verbeterd";
+
+/* Routine list */
+"Delete" = "Verwijderen";
+"Duplicate" = "Dupliceren";
+"Routines" = "Routines";
+"New Routine" = "Nieuwe routine";
+
+/* Edit routine */
+"Routine" = "Routine";
+"Name" = "Naam";
+"Routine name" = "Naam van de routine";
+"Gap between exercises" = "Pauze tussen oefeningen";
+"Exercises" = "Oefeningen";
+"Add Exercise" = "Oefening toevoegen";
+"Edit Routine" = "Routine bewerken";
+"Done" = "Klaar";
+"Exercise name" = "Naam van de oefening";
+"Edit" = "Bewerken";
+
+/* Workout / exercise view */
+"Loading…" = "Laden…";
+"Get ready…" = "Maak je klaar…";
+"Select a routine" = "Kies een routine";
+"Start" = "Start";
+"DONE!" = "KLAAR!";
+"Again" = "Opnieuw";
+"Get ready" = "Maak je klaar";
+
+/* Spoken announcements */
+"exercise_announcement_format" = "%@ gedurende %d seconden";

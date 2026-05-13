@@ -1,0 +1,53 @@
+/* Settings - Voice section */
+"Only Enhanced and Premium voices are shown. Tap below to download more in any language." = "Endast förbättrade och premium-röster visas. Tryck nedan för att ladda ner fler språk.";
+"Download more voices" = "Ladda ner fler röster";
+"Opens: Settings → Accessibility → Spoken Content → Voices" = "Öppnar: Inställningar → Hjälpmedel → Talat innehåll → Röster";
+"Voice" = "Röst";
+"Rate" = "Hastighet";
+"seconds" = "sekunder";
+"Default gap between exercises" = "Standardpaus mellan övningar";
+"s" = "s";
+"Countdown interval" = "Nedräkningsintervall";
+"Reset routines to defaults" = "Återställ rutiner till standard";
+"Speech" = "Tal";
+"Workout" = "Träning";
+"Data" = "Data";
+"Settings" = "Inställningar";
+"Reset all routines to defaults?" = "Återställ alla rutiner?";
+"Reset" = "Återställ";
+"Cancel" = "Avbryt";
+"This will delete all your routines and restore the built-in ones." = "Alla dina rutiner tas bort och standardrutinerna återställs.";
+
+/* Voice quality labels */
+"Premium" = "Premium";
+"Enhanced" = "Förbättrad";
+
+/* Routine list */
+"Delete" = "Radera";
+"Duplicate" = "Duplicera";
+"Routines" = "Rutiner";
+"New Routine" = "Ny rutin";
+
+/* Edit routine */
+"Routine" = "Rutin";
+"Name" = "Namn";
+"Routine name" = "Rutinens namn";
+"Gap between exercises" = "Paus mellan övningar";
+"Exercises" = "Övningar";
+"Add Exercise" = "Lägg till övning";
+"Edit Routine" = "Redigera rutin";
+"Done" = "Klar";
+"Exercise name" = "Övningens namn";
+"Edit" = "Redigera";
+
+/* Workout / exercise view */
+"Loading…" = "Laddar…";
+"Get ready…" = "Gör dig redo…";
+"Select a routine" = "Välj en rutin";
+"Start" = "Starta";
+"DONE!" = "KLART!";
+"Again" = "Igen";
+"Get ready" = "Gör dig redo";
+
+/* Spoken announcements */
+"exercise_announcement_format" = "%@ i %d sekunder";

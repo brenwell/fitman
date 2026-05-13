@@ -1,0 +1,53 @@
+/* Settings - Voice section */
+"Only Enhanced and Premium voices are shown. Tap below to download more in any language." = "Kun forbedrede og premium-stemmer vises. Tryk nedenfor for at downloade flere sprog.";
+"Download more voices" = "Download flere stemmer";
+"Opens: Settings → Accessibility → Spoken Content → Voices" = "Åbner: Indstillinger → Tilgængelighed → Talt indhold → Stemmer";
+"Voice" = "Stemme";
+"Rate" = "Hastighed";
+"seconds" = "sekunder";
+"Default gap between exercises" = "Standard pause mellem øvelser";
+"s" = "s";
+"Countdown interval" = "Nedtællingsinterval";
+"Reset routines to defaults" = "Nulstil rutiner til standard";
+"Speech" = "Tale";
+"Workout" = "Træning";
+"Data" = "Data";
+"Settings" = "Indstillinger";
+"Reset all routines to defaults?" = "Nulstil alle rutiner?";
+"Reset" = "Nulstil";
+"Cancel" = "Annuller";
+"This will delete all your routines and restore the built-in ones." = "Alle dine rutiner slettes og standardrutinerne gendannes.";
+
+/* Voice quality labels */
+"Premium" = "Premium";
+"Enhanced" = "Forbedret";
+
+/* Routine list */
+"Delete" = "Slet";
+"Duplicate" = "Dupliker";
+"Routines" = "Rutiner";
+"New Routine" = "Ny rutine";
+
+/* Edit routine */
+"Routine" = "Rutine";
+"Name" = "Navn";
+"Routine name" = "Rutinens navn";
+"Gap between exercises" = "Pause mellem øvelser";
+"Exercises" = "Øvelser";
+"Add Exercise" = "Tilføj øvelse";
+"Edit Routine" = "Rediger rutine";
+"Done" = "Færdig";
+"Exercise name" = "Øvelsens navn";
+"Edit" = "Rediger";
+
+/* Workout / exercise view */
+"Loading…" = "Indlæser…";
+"Get ready…" = "Gør dig klar…";
+"Select a routine" = "Vælg en rutine";
+"Start" = "Start";
+"DONE!" = "FÆRDIG!";
+"Again" = "Igen";
+"Get ready" = "Gør dig klar";
+
+/* Spoken announcements */
+"exercise_announcement_format" = "%@ i %d sekunder";

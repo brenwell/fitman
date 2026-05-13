@@ -1,86 +1,81 @@
-//
-//  Controller.swift
-//  fitman
-//
-//  Created by Robert BLACKWELL on 1/8/20.
-//  Copyright © 2020 Robert Blackwell. All rights reserved.
-//
-import Cocoa
-import SwiftUI
 import Foundation
 import AVFoundation
 
-
+@MainActor
 class Speaker: NSObject, AVSpeechSynthesizerDelegate {
-    
-    var synthesizer: AVSpeechSynthesizer?
-    var voice: String
-    var locale: String
+
+    var voiceIdentifier: String
     var rate: Float
-    
-    
-    init(voice: String, locale: String, rate: Float) {
+
+    // Reused for the lifetime of this Speaker — creating a new synthesizer per
+    // utterance causes main-thread stalls and scheduling jitter during workouts.
+    private let synthesizer = AVSpeechSynthesizer()
+    // Pre-resolved once in init so say() never blocks the main thread looking up voices.
+    private let resolvedVoice: AVSpeechSynthesisVoice?
+
+    init(voiceIdentifier: String, rate: Float = 0.5) {
         self.rate = rate
-        self.voice = voice
-        self.locale = locale
+        self.voiceIdentifier = voiceIdentifier
+        self.resolvedVoice = Self.resolveVoice(identifier: voiceIdentifier)
+        super.init()
+        synthesizer.delegate = self
     }
-    
-    func say(_ text: String) {
-        
-        self.stopSpeech()
-        
-        self.synthesizer = AVSpeechSynthesizer()
-        self.synthesizer!.delegate = self
+
+    func say(_ text: String, muted: Bool = false) {
+        guard !muted else { return }
+        synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.rate = self.rate
-        utterance.voice = AVSpeechSynthesisVoice(language: self.locale)
-//        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.speech.synthesis.voice.daniel.premium")
-        DispatchQueue.global(qos: .background).async {
-            // Bren this worked to smooth out the progress display
-            self.synthesizer!.speak(utterance)
-        }
+        utterance.voice = self.resolvedVoice
+        synthesizer.speak(utterance)
     }
 
-    func stopSpeech(){
-        if ((self.synthesizer) != nil) {
-            self.synthesizer!.stopSpeaking(at: .immediate)
+    /// Resolves a voice from a stored identifier (or the system default when identifier is empty).
+    static func resolveVoice(identifier: String) -> AVSpeechSynthesisVoice? {
+        if identifier.isEmpty {
+            return bestVoice(for: AVSpeechSynthesisVoice.currentLanguageCode())
         }
+        return AVSpeechSynthesisVoice(identifier: identifier)
+            ?? bestVoice(for: AVSpeechSynthesisVoice.currentLanguageCode())
     }
-    
+
+    /// Returns the highest-quality installed voice for the given language tag.
+    /// Result is cached — speechVoices() is expensive and should not be called on hot paths.
+    static func bestVoice(for language: String) -> AVSpeechSynthesisVoice? {
+        if let cached = voiceCache[language] { return cached }
+        let prefix = String(language.prefix(5))
+        let all = AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language.hasPrefix(prefix) }
+            .sorted { $0.quality.rawValue > $1.quality.rawValue }
+        let result = all.first(where: { $0.quality != .default })
+            ?? all.first
+            ?? AVSpeechSynthesisVoice(language: language)
+        voiceCache[language] = result
+        return result
+    }
+
+    private static var voiceCache: [String: AVSpeechSynthesisVoice?] = [:]
+
+    func stopSpeech() {
+        synthesizer.stopSpeaking(at: .immediate)
+    }
+
     func pauseSpeech() {
-        if ((self.synthesizer) != nil) {
-            self.synthesizer!.pauseSpeaking(at: .immediate)
-        }
+        synthesizer.pauseSpeaking(at: .immediate)
     }
-    
+
     func resumeSpeech() {
-        if ((self.synthesizer) != nil) {
-            self.synthesizer!.continueSpeaking()
-        }
+        synthesizer.continueSpeaking()
     }
-        
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        print("didFinish", self.synthesizer!)
-    }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
-    }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) { }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {}
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        print("didCancel")
-        self.synthesizer = nil
-    }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) { }
-    
-    func printVoices() {
-//                AVAudioSession.sha
-        let speechVoices = AVSpeechSynthesisVoice.speechVoices()
-        speechVoices.forEach { (voice) in
-          print("**********************************")
-          print("Voice identifier: \(voice.identifier)")
-          print("Voice language: \(voice.language)")
-          print("Voice name: \(voice.name)")
-          print("Voice quality: \(voice.quality.rawValue)") // Compact: 1 ; Enhanced: 2
-        }
-    }
+
+    // AVSpeechSynthesizer calls these delegate methods synchronously from its own
+    // internal thread. Marking them nonisolated prevents Swift Concurrency from
+    // doing an unsafeForcedSync hop to the main actor for each utterance event.
+    // All bodies are empty so no @MainActor state is accessed.
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {}
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {}
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {}
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {}
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {}
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) {}
 }

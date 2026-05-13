@@ -1,21 +1,34 @@
-//
-//  Controller.swift
-//  fitman
-//
-//  Created by Robert BLACKWELL on 1/8/20.
-//  Copyright © 2020 Robert Blackwell. All rights reserved.
-//
-import IOKit.pwr_mgt
+import Foundation
+#if os(iOS)
+import UIKit
+#elseif os(macOS)
+import AppKit
+#endif
 
-var assertionID: IOPMAssertionID = 0
-var sleepDisabled = false
+private var sleepActivity: NSObjectProtocol?
 
-func disableScreenSleep(reason: String = "Disabling Screen Sleep") {
-//    print("PREVENTING SLEEP")
-    sleepDisabled =  IOPMAssertionCreateWithName(kIOPMAssertionTypeNoDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn), reason as CFString, &assertionID) == kIOReturnSuccess
+func disableScreenSleep() {
+#if os(iOS)
+    DispatchQueue.main.async {
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+#elseif os(macOS)
+    sleepActivity = ProcessInfo.processInfo.beginActivity(
+        options: [.idleSystemSleepDisabled, .userInitiated],
+        reason: "Workout in progress"
+    )
+#endif
 }
-func  enableScreenSleep() {
-//    print("ALLOWING SLEEP")
-    IOPMAssertionRelease(assertionID)
-    sleepDisabled = false
+
+func enableScreenSleep() {
+#if os(iOS)
+    DispatchQueue.main.async {
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+#elseif os(macOS)
+    if let activity = sleepActivity {
+        ProcessInfo.processInfo.endActivity(activity)
+        sleepActivity = nil
+    }
+#endif
 }

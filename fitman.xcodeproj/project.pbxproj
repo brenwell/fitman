@@ -19,13 +19,19 @@
 		0E8EA7A123C50A5E00853440 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E8EA7A023C50A5E00853440 /* AppDelegate.swift */; };
 		0E8EA7A523C50A6100853440 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E8EA7A423C50A6100853440 /* Assets.xcassets */; };
 		0E8EA7A823C50A6100853440 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E8EA7A723C50A6100853440 /* Preview Assets.xcassets */; };
-		0E8EA7AB23C50A6100853440 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0E8EA7A923C50A6100853440 /* Main.storyboard */; };
 		0E8EA7B723C50A6100853440 /* fitmanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E8EA7B623C50A6100853440 /* fitmanTests.swift */; };
 		0E8EA7C223C50A6100853440 /* fitmanUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E8EA7C123C50A6100853440 /* fitmanUITests.swift */; };
 		0ECF97FA23CB56A8004D708C /* TaskRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ECF97F723CB56A8004D708C /* TaskRunner.swift */; };
 		0ECF97FB23CB56A8004D708C /* Database.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ECF97F823CB56A8004D708C /* Database.swift */; };
 		0ECF97FC23CB56A8004D708C /* RoutineModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ECF97F923CB56A8004D708C /* RoutineModel.swift */; };
 		0ED697C423CFD7C800F0A2A6 /* ProgressCircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED697C323CFD7C800F0A2A6 /* ProgressCircleView.swift */; };
+		BB000001000000000000AAA2 /* FitmanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000AAA1 /* FitmanApp.swift */; };
+		BB000001000000000000AAA4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000AAA3 /* SettingsView.swift */; };
+		BB0000010000000000001002 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000001001 /* HistoryView.swift */; };
+		BB0000010000000000001001 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		BB000002000000000000AAA4 /* FitmanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000002000000000000AAA3 /* FitmanTheme.swift */; };
+		BB000003000000000000AAA2 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB000003000000000000AAA1 /* CoreMotion.framework */; };
+		BBLOC0000000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BBLOC000000000000000000V /* Localizable.strings */; };
 		DA5A1D2923D89FAF00DE041C /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5A1D2823D89FAF00DE041C /* Settings.swift */; };
 		DA8E7A7523DC91D5001FBF1E /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = DA8E7A7423DC91D4001FBF1E /* Sounds */; };
 		DA8E7A7723DD3095001FBF1E /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA8E7A7623DD3095001FBF1E /* Sound.swift */; };
@@ -84,6 +90,9 @@
 		0ECF97F823CB56A8004D708C /* Database.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Database.swift; sourceTree = "<group>"; };
 		0ECF97F923CB56A8004D708C /* RoutineModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RoutineModel.swift; sourceTree = "<group>"; };
 		0ED697C323CFD7C800F0A2A6 /* ProgressCircleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProgressCircleView.swift; sourceTree = "<group>"; };
+		BB000001000000000000AAA1 /* FitmanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitmanApp.swift; sourceTree = "<group>"; };
+		BB000001000000000000AAA3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB000002000000000000AAA3 /* FitmanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitmanTheme.swift; sourceTree = "<group>"; };
 		DA5A1D2823D89FAF00DE041C /* Settings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		DA8E7A7423DC91D4001FBF1E /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sounds; sourceTree = "<group>"; };
 		DA8E7A7623DD3095001FBF1E /* Sound.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
@@ -96,6 +105,15 @@
 		DA9C3D2D23C7F79800ACCE39 /* ResponderWindow.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ResponderWindow.swift; sourceTree = "<group>"; };
 		DACA6E9223EDB8C0006FE3CD /* TopView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TopView.swift; sourceTree = "<group>"; };
 		DACA6E9423EDC37C006FE3CD /* BottomView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BottomView.swift; sourceTree = "<group>"; };
+		BB000003000000000000AAA1 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		BBLOC000000000000000001E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000002F /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000003D /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000004C /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000005B /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		BBLOC000000000000000006A /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000007F /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BBLOC000000000000000008E /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +121,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BB000003000000000000AAA2 /* CoreMotion.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -122,6 +141,24 @@
 		};
 /* End PBXFrameworksBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		BBLOC000000000000000000V /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				BBLOC000000000000000001E /* en */,
+				BBLOC000000000000000002F /* fr */,
+				BBLOC000000000000000003D /* de */,
+				BBLOC000000000000000004C /* es */,
+				BBLOC000000000000000005B /* pt-BR */,
+				BBLOC000000000000000006A /* nl */,
+				BBLOC000000000000000007F /* da */,
+				BBLOC000000000000000008E /* sv */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin PBXGroup section */
 		0E1088D423CD132700A9F2E2 /* Views */ = {
 			isa = PBXGroup;
@@ -137,6 +174,9 @@
 				DA8E7A7C23DDDDC2001FBF1E /* ButtonControlView.swift */,
 				DA8E7A7A23DDDD7F001FBF1E /* RoutinePickerView.swift */,
 				0E1088DF23CD23E900A9F2E2 /* NumberTextField.swift */,
+				BB000002000000000000AAA3 /* FitmanTheme.swift */,
+			BB000001000000000000AAA3 /* SettingsView.swift */,
+						BB0000010000000000001001 /* HistoryView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -170,6 +210,7 @@
 				DACA6E9623EDC541006FE3CD /* Manager */,
 				DA8E7A7823DDA155001FBF1E /* routines.json */,
 				0E8EA7A023C50A5E00853440 /* AppDelegate.swift */,
+				BB000001000000000000AAA1 /* FitmanApp.swift */,
 				DA5A1D2823D89FAF00DE041C /* Settings.swift */,
 				0E52217523C59B0300479741 /* Store.swift */,
 				0ECF97F823CB56A8004D708C /* Database.swift */,
@@ -182,6 +223,7 @@
 				0E8EA7AC23C50A6100853440 /* Info.plist */,
 				0E8EA7AD23C50A6100853440 /* fitman.entitlements */,
 				0E8EA7A623C50A6100853440 /* Preview Content */,
+				BBLOC000000000000000000V /* Localizable.strings */,
 			);
 			path = fitman;
 			sourceTree = "<group>";
@@ -317,6 +359,13 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				de,
+				es,
+				"pt-BR",
+				nl,
+				da,
+				sv,
 			);
 			mainGroup = 0E8EA79423C50A5E00853440;
 			productRefGroup = 0E8EA79E23C50A5E00853440 /* Products */;
@@ -337,7 +386,7 @@
 			files = (
 				DA8E7A7923DDA155001FBF1E /* routines.json in Resources */,
 				DA8E7A7523DC91D5001FBF1E /* Sounds in Resources */,
-				0E8EA7AB23C50A6100853440 /* Main.storyboard in Resources */,
+				BBLOC0000000000000000001 /* Localizable.strings in Resources */,
 				0E8EA7A823C50A6100853440 /* Preview Assets.xcassets in Resources */,
 				0E8EA7A523C50A6100853440 /* Assets.xcassets in Resources */,
 			);
@@ -372,6 +421,9 @@
 				DA8E7A8023DDDE45001FBF1E /* Collection.swift in Sources */,
 				DA8E7A8423DDF2EB001FBF1E /* MainContentView.swift in Sources */,
 				0E1088E023CD23E900A9F2E2 /* NumberTextField.swift in Sources */,
+				BB000001000000000000AAA4 /* SettingsView.swift in Sources */,
+							BB0000010000000000001002 /* HistoryView.swift in Sources */,
+			BB000002000000000000AAA4 /* FitmanTheme.swift in Sources */,
 				0ECF97FA23CB56A8004D708C /* TaskRunner.swift in Sources */,
 				DA9C3D2E23C7F79800ACCE39 /* ResponderWindow.swift in Sources */,
 				0E0A4A0C23C68138000134B1 /* Sleeper.swift in Sources */,
@@ -385,6 +437,7 @@
 				0ECF97FC23CB56A8004D708C /* RoutineModel.swift in Sources */,
 				0ED697C423CFD7C800F0A2A6 /* ProgressCircleView.swift in Sources */,
 				0E8EA7A123C50A5E00853440 /* AppDelegate.swift in Sources */,
+				BB000001000000000000AAA2 /* FitmanApp.swift in Sources */,
 				DACA6E9323EDB8C0006FE3CD /* TopView.swift in Sources */,
 				DA8E7A7B23DDDD7F001FBF1E /* RoutinePickerView.swift in Sources */,
 				DACA6E9523EDC37C006FE3CD /* BottomView.swift in Sources */,
@@ -484,11 +537,13 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = macosx;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos macosx";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -538,10 +593,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				SDKROOT = macosx;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos macosx";
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
@@ -552,21 +609,21 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = fitman/fitman.entitlements;
-				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"fitman/Preview Content\"";
-				DEVELOPMENT_TEAM = WJ2PDV259Q;
-				ENABLE_HARDENED_RUNTIME = YES;
+				DEVELOPMENT_TEAM = 9ZD5XCNS2R;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = fitman/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Routine;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.brenwell.fitman;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos macosx";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -576,21 +633,21 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = fitman/fitman.entitlements;
-				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"fitman/Preview Content\"";
-				DEVELOPMENT_TEAM = WJ2PDV259Q;
-				ENABLE_HARDENED_RUNTIME = YES;
+				DEVELOPMENT_TEAM = 9ZD5XCNS2R;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = fitman/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Routine;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.brenwell.fitman;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos macosx";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

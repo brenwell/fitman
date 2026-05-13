@@ -1,0 +1,53 @@
+/* Settings - Voice section */
+"Only Enhanced and Premium voices are shown. Tap below to download more in any language." = "Only Enhanced and Premium voices are shown. Tap below to download more in any language.";
+"Download more voices" = "Download more voices";
+"Opens: Settings → Accessibility → Spoken Content → Voices" = "Opens: Settings → Accessibility → Spoken Content → Voices";
+"Voice" = "Voice";
+"Rate" = "Rate";
+"seconds" = "seconds";
+"Default gap between exercises" = "Default gap between exercises";
+"s" = "s";
+"Countdown interval" = "Countdown interval";
+"Reset routines to defaults" = "Reset routines to defaults";
+"Speech" = "Speech";
+"Workout" = "Workout";
+"Data" = "Data";
+"Settings" = "Settings";
+"Reset all routines to defaults?" = "Reset all routines to defaults?";
+"Reset" = "Reset";
+"Cancel" = "Cancel";
+"This will delete all your routines and restore the built-in ones." = "This will delete all your routines and restore the built-in ones.";
+
+/* Voice quality labels */
+"Premium" = "Premium";
+"Enhanced" = "Enhanced";
+
+/* Routine list */
+"Delete" = "Delete";
+"Duplicate" = "Duplicate";
+"Routines" = "Routines";
+"New Routine" = "New Routine";
+
+/* Edit routine */
+"Routine" = "Routine";
+"Name" = "Name";
+"Routine name" = "Routine name";
+"Gap between exercises" = "Gap between exercises";
+"Exercises" = "Exercises";
+"Add Exercise" = "Add Exercise";
+"Edit Routine" = "Edit Routine";
+"Done" = "Done";
+"Exercise name" = "Exercise name";
+"Edit" = "Edit";
+
+/* Workout / exercise view */
+"Loading…" = "Loading…";
+"Get ready…" = "Get ready…";
+"Select a routine" = "Select a routine";
+"Start" = "Start";
+"DONE!" = "DONE!";
+"Again" = "Again";
+"Get ready" = "Get ready";
+
+/* Spoken announcements */
+"exercise_announcement_format" = "%@ for %d seconds";

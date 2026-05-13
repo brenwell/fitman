@@ -1,0 +1,53 @@
+/* Settings - Voice section */
+"Only Enhanced and Premium voices are shown. Tap below to download more in any language." = "Nur verbesserte und Premium-Stimmen werden angezeigt. Tippe unten, um weitere Sprachen herunterzuladen.";
+"Download more voices" = "Weitere Stimmen herunterladen";
+"Opens: Settings → Accessibility → Spoken Content → Voices" = "Öffnet: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen";
+"Voice" = "Stimme";
+"Rate" = "Tempo";
+"seconds" = "Sekunden";
+"Default gap between exercises" = "Standardpause zwischen Übungen";
+"s" = "s";
+"Countdown interval" = "Countdown-Intervall";
+"Reset routines to defaults" = "Routinen zurücksetzen";
+"Speech" = "Sprache";
+"Workout" = "Training";
+"Data" = "Daten";
+"Settings" = "Einstellungen";
+"Reset all routines to defaults?" = "Alle Routinen zurücksetzen?";
+"Reset" = "Zurücksetzen";
+"Cancel" = "Abbrechen";
+"This will delete all your routines and restore the built-in ones." = "Alle deine Routinen werden gelöscht und die Standardroutinen wiederhergestellt.";
+
+/* Voice quality labels */
+"Premium" = "Premium";
+"Enhanced" = "Verbessert";
+
+/* Routine list */
+"Delete" = "Löschen";
+"Duplicate" = "Duplizieren";
+"Routines" = "Routinen";
+"New Routine" = "Neue Routine";
+
+/* Edit routine */
+"Routine" = "Routine";
+"Name" = "Name";
+"Routine name" = "Routinenname";
+"Gap between exercises" = "Pause zwischen Übungen";
+"Exercises" = "Übungen";
+"Add Exercise" = "Übung hinzufügen";
+"Edit Routine" = "Routine bearbeiten";
+"Done" = "Fertig";
+"Exercise name" = "Übungsname";
+"Edit" = "Bearbeiten";
+
+/* Workout / exercise view */
+"Loading…" = "Wird geladen…";
+"Get ready…" = "Bereit machen…";
+"Select a routine" = "Routine auswählen";
+"Start" = "Start";
+"DONE!" = "GESCHAFFT!";
+"Again" = "Nochmal";
+"Get ready" = "Bereit machen";
+
+/* Spoken announcements */
+"exercise_announcement_format" = "%@ für %d Sekunden";

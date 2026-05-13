@@ -1,4 +1,6 @@
-import SwiftUI
+// FancyTimer copy.swift — prototype/scratch file, not used in production.
+import Foundation
+
 
 let speaker: Speaker = Speaker()
 func playStart(elapsed: Double) {

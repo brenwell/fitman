@@ -1,143 +1,60 @@
-//
-//  Controller.swift
-//  fitman
-//
-//  Created by Robert BLACKWELL on 1/8/20.
-//  Copyright © 2020 Robert Blackwell. All rights reserved.
-//
-// Functions for loading a simple database of exercise sessions
-//
-//
-import Cocoa
-import SwiftUI
 import Foundation
-import AVFoundation
+import SwiftData
 
+// Increment this when routines.json changes and you want to force a reseed
+// (existing data is wiped and replaced from the bundle).
+private let seedVersion = 2
 
+// Seed the model container from the bundled routines.json on first launch,
+// and auto-migrate any legacy database.json saved by the old macOS app.
+@MainActor
+func seedIfNeeded(context: ModelContext) {
+    let storedVersion = UserDefaults.standard.integer(forKey: "seedVersion")
+    let descriptor = FetchDescriptor<RoutineData>()
+    let existing = (try? context.fetch(descriptor)) ?? []
 
-func loadData() -> Database? {
-    
-    let savedPath = getPersonalDataPath()
-    
-    guard let bundlePath = Bundle.main.path(forResource: "routines", ofType: "json") else {
-        exerciseErrorDialog(text: "JSON file exercise.json not found")
-        return nil
-    }
-    
-    
-    do {
-        let defaultDb = attemptToLoadFile(path: bundlePath)
-        var personalDb = attemptToLoadFile(path: savedPath)
-        
-        if personalDb == nil { return defaultDb }
-        if defaultDb == nil { return personalDb }
-        
-        for (_, element) in defaultDb!.routines.enumerated() {
-            let found = personalDb!.routines.first(where: { $0.label == element.label })
-            if (found == nil) {
-                personalDb!.routines.append(element)
-            }
+    // First ever launch — also check for legacy migration
+    if existing.isEmpty {
+        if let legacy = loadLegacyDatabase() {
+            importPersistedDatabase(legacy, into: context)
+            deleteLegacyDatabase()
+            UserDefaults.standard.set(seedVersion, forKey: "seedVersion")
+            return
         }
-        
-        print(personalDb!)
-        
-        return personalDb
+        importFromBundle(into: context)
+        return
+    }
+
+    // Reseed when version bumped (developer-triggered)
+    if storedVersion < seedVersion {
+        existing.forEach { context.delete($0) }
+        try? context.save()
+        importFromBundle(into: context)
     }
 }
 
-func loadResetData() -> Database? {
-    
-    guard let bundlePath = Bundle.main.path(forResource: "routines", ofType: "json") else {
-        exerciseErrorDialog(text: "JSON file exercise.json not found")
-        return nil
+private func importFromBundle(into context: ModelContext) {
+    guard let url = Bundle.main.url(forResource: "routines", withExtension: "json"),
+          let data = try? Data(contentsOf: url),
+          let db = try? JSONDecoder().decode(PersistedDatabase.self, from: data) else {
+        return
     }
-    
-    do {
-        let defaultDb = attemptToLoadFile(path: bundlePath)
-    
-        if defaultDb == nil { return nil }
-        
-        return defaultDb
-    }
+    importPersistedDatabase(db, into: context)
+    UserDefaults.standard.set(seedVersion, forKey: "seedVersion")
 }
 
-func saveData(database: Database) -> Bool {
-//    let filepath = Bundle.main.path(forResource: "test", ofType: "json")!
-    
-    let persistedDb = parseAppDataToPersist(db: database)
-    let path = getPersonalDataPath()
-    let url: URL = URL(fileURLWithPath: path)
-    
-    if let encodedData =  try? JSONEncoder().encode(persistedDb) {
-        
-        do {
-            try encodedData.write(to: url)
-            return true
+private func importPersistedDatabase(_ db: PersistedDatabase, into context: ModelContext) {
+    for (index, pr) in db.routines.enumerated() {
+        let exercises = pr.exercises.enumerated().map { i, pe in
+            ExerciseData(label: pe.label, duration: pe.duration, enabled: pe.enabled, orderIndex: i)
         }
-        catch {
-            print("Failed to write JSON data: \(error.localizedDescription)")
-        }
-        return false
+        let routine = RoutineData(
+            label: pr.label,
+            gap: pr.gap,
+            isCurrent: index == db.current,
+            exercises: exercises
+        )
+        context.insert(routine)
     }
-
-    return false
-}
-
-func attemptToLoadFile(path: String) -> Database? {
-    do {
-        let contents = try String(contentsOfFile: path)
-        let data = Data(contents.utf8)
-        let persisted = try JSONDecoder().decode(PersistedDatabase.self, from: data)
-        let db = parsePersistedDataToApp(persisted: persisted)
-        return db
-        
-    } catch {
-//        exerciseErrorDialog(text: "JSON read of file exercise.json failed")
-        
-        return nil
-    }
-}
-
-func parsePersistedDataToApp(persisted: PersistedDatabase) -> Database {
-    
-    let persistedRoutines: PersistedRoutines = persisted.routines
-    
-    let routines: Routines = persistedRoutines.enumerated().map { (offset: Int, ro: PersistedRoutine) in
-        
-        let exercises: Exercises = ro.exercises.enumerated().map { (offset: Int, ex: PersistedExercise) in
-            return Exercise(id: UUID(), label: ex.label, duration: ex.duration, enabled: ex.enabled)
-        }
-        
-        return Routine(id: UUID(), label: ro.label, gap: ro.gap, exercises: exercises)
-    }
-    
-    let db = Database(routines: routines, modified: persisted.modified, current: persisted.current)
-    
-    return db
-}
-
-func parseAppDataToPersist(db: Database) -> PersistedDatabase {
-    
-    let routines: Routines = db.routines
-    
-    let persistedRoutines: PersistedRoutines = routines.enumerated().map { (offset: Int, po: Routine) in
-        
-        let persistedExercises: PersistedExercises = po.exercises.enumerated().map { (offset: Int, ex: Exercise) in
-            return PersistedExercise(label: ex.label, duration: ex.duration, enabled: ex.enabled)
-        }
-        
-        return PersistedRoutine(label: po.label, gap: po.gap, exercises: persistedExercises)
-
-    }
-    
-    let persistedDb = PersistedDatabase(routines: persistedRoutines, modified: db.modified, current: db.current)
-    
-    return persistedDb
-}
-
-
-func getPersonalDataPath() -> String {
-    let documents = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]
-    let path = documents.appending("/database.json")
-    return path
+    try? context.save()
 }
